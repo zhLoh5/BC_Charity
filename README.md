@@ -33,5 +33,3 @@ Charities can create fundraising projects, donors can donate using **ETH (on-cha
 - **Tools:** Hardhat, Node.js, XAMPP  
 
 ---
-
-## 📂 Project Structure
