@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<link rel="icon" href="Doc/img/logo2.png" type="image/x-icon">
+  <title>Register – Charity System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{background:linear-gradient(180deg,#f6f8fc 0%,#eef2f7 100%)}
+    .auth-wrapper{min-height:100svh;display:flex;align-items:center;justify-content:center}
+    .card{border-radius:18px}
+    .mono{font-family:ui-monospace,Menlo,monospace}
+    .pw-meter .progress{height:6px}
+  </style>
+</head>
+<body>
+
+
+<nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">DonorLink</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="topNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" id="navHome" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" id="navHelp" href="help.html">Help</a></li>
+        <li class="nav-item"><a class="nav-link" id="navLogin" href="#">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-wrapper">
+  <div class="container" style="max-width:560px;">
+    <div class="text-center mb-4">
+      <h2 class="fw-semibold">📝 Create your account</h2>
+      <p class="text-muted m-0">Donor or Charity — join the network</p>
+    </div>
+
+    <div id="alertBox" class="alert d-none" role="alert"></div>
+
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <form id="regForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input id="name" class="form-control" required maxlength="80" placeholder="">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email address</label>
+            <input type="email" id="email" class="form-control" required placeholder="">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <div class="input-group">
+              <input type="password" id="password" class="form-control" required placeholder="">
+              <button class="btn btn-outline-secondary" type="button" id="togglePwd">Show</button>
+            </div>
+            <div class="pw-meter mt-2">
+              <div class="progress">
+                <div id="pwBar" class="progress-bar" style="width:0%"></div>
+              </div>
+              <small id="pwHint" class="text-muted">Use 8+ chars with letters & numbers</small>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" id="password2" class="form-control" required placeholder="">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Wallet Address (MetaMask)</label>
+            <div class="input-group">
+              <input id="metamask" class="form-control mono" required placeholder="0x..." minlength="42" maxlength="42">
+              <button class="btn btn-outline-primary" type="button" id="btnConnect">Connect</button>
+            </div>
+            <div class="form-text">
+              We recommend clicking <strong>Connect</strong> to auto-fill your current MetaMask address.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Role</label>
+            <div class="d-flex gap-3">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="role" id="rDonor" value="donor" checked>
+                <label class="form-check-label" for="rDonor">Donor</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="role" id="rCharity" value="charity">
+                <label class="form-check-label" for="rCharity">Charity</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="agree" required>
+            <label class="form-check-label" for="agree">
+              I agree to the terms and privacy policy.
+            </label>
+          </div>
+
+          <button type="submit" id="btnReg" class="btn btn-success w-100">
+            <span class="spinner-border spinner-border-sm me-2 d-none" id="btnSpinner"></span>
+            Create account
+          </button>
+        </form>
+
+        <div class="text-center mt-3">
+          <a id="gotoLogin" class="text-decoration-none" href="#">Already have an account? Login</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center text-muted mt-3 mb-0 small">© <span id="year"></span> DonorLink</p>
+  </div>
+</div>
+
+<script>
+  const BASE = "/BC_Charity/my-hardhat-project";
+
+  
+  navHome.href  = `${BASE}/frontend/index.html`;
+  navHelp.href  = `${BASE}/frontend/help.html`;
+  navLogin.href = `${BASE}/frontend/login.html`;
+  gotoLogin.href= `${BASE}/frontend/login.html`;
+  year.textContent = new Date().getFullYear();
+
+  
+  const $ = (id)=>document.getElementById(id);
+  function showAlert(msg, kind='danger'){
+    const box = $('alertBox');
+    box.className = `alert alert-${kind}`;
+    box.textContent = msg;
+    box.classList.remove('d-none');
+  }
+
+  
+  $('togglePwd').addEventListener('click', ()=>{
+    const i = $('password');
+    i.type = (i.type === 'password') ? 'text' : 'password';
+    $('togglePwd').textContent = (i.type === 'password') ? 'Show' : 'Hide';
+    i.focus();
+  });
+
+  function pwScore(pw){
+    let s = 0;
+    if (pw.length >= 8) s += 40;
+    if (/[a-z]/.test(pw)) s += 15;
+    if (/[A-Z]/.test(pw)) s += 15;
+    if (/\d/.test(pw))   s += 15;
+    if (/[^A-Za-z0-9]/.test(pw)) s += 15;
+    return Math.min(100, s);
+  }
+  $('password').addEventListener('input', ()=>{
+    const v = $('password').value;
+    const sc = pwScore(v);
+    $('pwBar').style.width = sc + '%';
+    $('pwBar').className = 'progress-bar ' + (sc>79?'bg-success':sc>49?'bg-warning':'bg-danger');
+    $('pwHint').textContent = sc>79 ? 'Strong password' : sc>49 ? 'Medium password' : 'Weak password';
+  });
+
+  
+  $('btnConnect').addEventListener('click', async ()=>{
+    try{
+      if (!window.ethereum) {
+        showAlert('MetaMask not detected. Please install it first.');
+        return;
+      }
+      const accs = await window.ethereum.request({ method:'eth_requestAccounts' });
+      const a = (accs && accs[0]) ? accs[0] : '';
+      if (a) $('metamask').value = a;
+    }catch(e){ showAlert(e?.message || 'Failed to connect MetaMask'); }
+  });
+
+  
+  $('regForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+
+    const name = $('name').value.trim();
+    const email = $('email').value.trim();
+    const password = $('password').value;
+    const password2= $('password2').value;
+    const metamask = $('metamask').value.trim();
+    const role = document.querySelector('input[name="role"]:checked')?.value || 'donor';
+
+    
+    if (!name || !email || !password || !password2 || !metamask) {
+      showAlert('Please complete all fields.'); return;
+    }
+    if (password !== password2) {
+      showAlert('Passwords do not match.'); return;
+    }
+    if (password.length < 8) {
+      showAlert('Password must be at least 8 characters.'); return;
+    }
+    if (!/^0x[a-fA-F0-9]{40}$/.test(metamask)) {
+      showAlert('Wallet address format is invalid.'); return;
+    }
+    if (!$('agree').checked) {
+      showAlert('Please agree to the terms to continue.'); return;
+    }
+
+    const btn = $('btnReg'), spn = $('btnSpinner');
+    btn.disabled = true; spn.classList.remove('d-none');
+
+    try{
+      const res = await fetch(`${BASE}/backend/register.php`,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ name, email, password, metamask, role })
+      });
+      const text = await res.text(); let data={}; try{ data=JSON.parse(text);}catch{}
+      if (!res.ok || !data.success){
+        showAlert(data.error || `Registration failed (${res.status})`); return;
+      }
+
+      
+      showAlert('✅ Registration successful! Redirecting to login…','success');
+      setTimeout(()=>{ window.location.href = `${BASE}/frontend/login.html`; }, 800);
+    }catch(err){
+      showAlert('Network error, please try again.');
+    }finally{
+      btn.disabled = false; spn.classList.add('d-none');
+    }
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

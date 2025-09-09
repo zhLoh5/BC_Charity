@@ -1,0 +1,304 @@
+<!DocTYPE html>
+<html lang='en'>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<link rel="icon" href="Doc/img/logo2.png" type="image/x-icon">
+	<title>DonorLink</title>
+	<link rel='stylesheet' href='Doc/css/style.css' />
+</head>
+<body>
+	<div class="navbar navbar--extended">
+		<nav class="nav__mobile"></nav>
+		<div class="container">
+			<div class="navbar__inner">
+				<a href="index.html" class="navbar__logo">DonorLink</a>
+				<nav class="navbar__menu">
+					<ul>
+					<li class="nav-item"><a href="/BC_Charity/my-hardhat-project/frontend/public/transparency.php">Transparency Portal</a></li>
+					<li id="navDash" style="display:none;"><a id="navDashLink" href="#">Dashboard</a></li>
+					<li><a href="help.html">Need help?</a></li>
+					</ul>
+				</nav>
+				<div class="navbar__menu-mob"><a href="" id='toggle'><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z" class=""></path></svg></a></div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="hero">
+		<div class="hero__overlay hero__overlay--gradient"></div>
+		<div class="hero__mask"></div>
+		<div class="hero__inner">
+			<div class="container">
+				<div class="hero__content">
+					<div class="hero__content__inner" id='navConverter'>
+						<h1 class="hero__title">A Charity Platform that you can trust</h1>
+						<p class="hero__text">DonorLink is an online charity donation platform that utilises blockchain technology.</p>
+						<a href="login.html"    id="btnLogin"    class="button button__accent">Login</a>
+						<a href="register.html" id="btnRegister" class="button hero__button">Register an account</a>
+						<a href="#"             id="btnDashboard" class="button button__accent" style="display:none;">Go to Dashboard</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="hero__sub">
+		<span id="scrollToNext" class="scroll">
+			<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" class='hero__sub__down' fill="currentColor" width="512px" height="512px" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve"><path d="M256,298.3L256,298.3L256,298.3l174.2-167.2c4.3-4.2,11.4-4.1,15.8,0.2l30.6,29.9c4.4,4.3,4.5,11.3,0.2,15.5L264.1,380.9c-2.2,2.2-5.2,3.2-8.1,3c-3,0.1-5.9-0.9-8.1-3L35.2,176.7c-4.3-4.2-4.2-11.2,0.2-15.5L66,131.3c4.4-4.3,11.5-4.4,15.8-0.2L256,298.3z"/></svg>
+		</span>
+	</div>
+
+	
+	<div class="steps landing__section">
+		<div class="container">
+			<h2>Advantages of Blockchain</h2>
+			<p>In contrast with traditional donation platforms, blockchainization offers the following guarantees:</p>
+		</div>
+		<div class="container">
+			<div class="steps__inner">
+				<div class="step">
+					<div class="step__media">
+						<img src="Doc/img/transparency.png" class="step__image">
+					</div>
+					<h4>Transparency:</h4>
+					<p class="step__text">Each donation is tracked on a public ledger, providing clear visibility into how funds are allocated and used.</p>
+				</div>
+				<div class="step">
+					<div class="step__media">
+						<img src="Doc/img/Efficiency.png" class="step__image">
+					</div>
+					<h4>Efficiency:</h4>
+					<p class="step__text">Our system streamlines the donation process, reducing administrative overhead and ensuring that more of your contribution goes directly to the cause.</p>
+				</div>
+				<div class="step">
+					<div class="step__media">
+						<img src="Doc/img/sc.png" class="step__image">
+					</div>
+					<h4>Accountability:</h4>
+					<p class="step__text">Through smart contracts and automated processes, we ensure that funds are distributed according to the specified terms, minimizing the risk of misuse.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+		
+	<section class="landing__section" id="featured">
+	<div class="container">
+		<h2>Featured Projects</h2>
+		<p>Explore top active campaigns on DonorLink.</p>
+		<div id="featuredList" style="display:flex; gap:20px; flex-wrap:wrap; margin-top:20px;">
+		</div>
+		<div id="featuredEmpty" class="small" style="display:none; margin-top:10px;">
+		No active projects yet.
+		</div>
+	</div>
+	</section>
+
+
+	
+	<div class="expanded landing__section">
+		<div class="container">
+			<div class="expanded__inner">
+				<div class="expanded__media">
+					<img src="Doc/img/undraw_browser.svg" class="expanded__image">
+				</div>
+				<div class="expanded__content">
+					<h2 class="expanded__title">Our Vision</h2>
+					<p class="expanded__text">We envision a world where every donor can see exactly how their contributions are being used and where every charity can operate with unparalleled transparency. By leveraging blockchain technology, we aim to build a more transparent and trustworthy donation ecosystem that benefits both donors and charities.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="expanded landing__section">
+		<div class="container">
+			<div class="expanded__inner">
+				<div class="expanded__media">
+					<img src="Doc/img/don.png" class="expanded__image">
+				</div>
+				<div class="expanded__content">
+					<h2 class="expanded__title">What We Do</h2>
+					<p class="expanded__text">Our platform harnesses the power of blockchain to offer a secure, decentralized, and immutable ledger for charity donations. This means that every transaction is recorded and visible to all stakeholders, ensuring that funds are used as intended.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="expanded landing__section">
+		<div class="container">
+			<div class="expanded__inner">
+				<div class="expanded__media">
+					<img src="Doc/img/together.svg" class="expanded__image">
+				</div>
+				<div class="expanded__content">
+					<h2 class="expanded__title">Join Us on Our Mission</h2>
+					<p class="expanded__text">We invite you to be a part of our journey towards a more transparent and accountable charitable world. Whether you are a donor looking to make a difference or a charity seeking to enhance your transparency, DonorLink is here to help. Together, we can create a lasting impact and build a better future for those in need.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+
+
+	<div class="cta cta--reverse">
+		<div class="container">
+			<div class="cta__inner">
+				<h2 class="cta__title">Get started now</h2>
+				<a href="register.html" class="button button__accent">Register an account</a>
+			</div>
+		</div>
+	</div>
+	
+	<div class="footer footer--dark">
+		<div class="container">
+			<div class="footer__inner">
+				<a href="index.html" class="footer__textLogo">DonorLink</a>
+				<div class="footer__data">
+					
+					<div class="footer__data__item">
+					<div class="footer__row">
+						<a href="https://x.com/" target="_blank" class="footer__link">X</a>
+					</div>
+					<div class="footer__row">
+						<a href="https://www.facebook.com/" target="_blank" class="footer__link">Facebook</a>
+					</div>
+					<div class="footer__row">
+						<a target="_blank" href="#" class="footer__link">MIT license</a>
+					</div>
+					<p>Contact Us:</p>
+					<p>   donorlink@gmail.com</p>
+				</div>
+			</div>
+		</div>
+	</div>
+<script src='js/app.min.js'></script>
+<script>
+(function(){
+  const API_BASE = '/BC_Charity/my-hardhat-project/backend';
+
+  const imgByCategory = {
+    'International aid': 'Doc/img/InternationalAid.jpg',
+    'Poverty & hunger': 'Doc/img/Poverty&Hunger.jpg',
+    'Hospitals and healthcare': 'Doc/img/HospitalsAndHealthcare.jpg',
+    'Animal welfare': 'Doc/img/AnimalWelfare.jpg',
+    'Disaster relief': 'Doc/img/DisasterRelief.jpg',
+	'Education': 'Doc/img/Education.jpg',
+	'Environment & conservation': 'Doc/img/Environment&Conservation.jpg',
+	'Arts & culture': 'Doc/img/Arts&Culture.jpg',
+	'Human rights': 'Doc/img/HumanRights.jpg',
+	'Children & youth': 'Doc/img/Children&youth.jpg',
+	'Elderly care': 'Doc/img/ElderlyCare.jpg',
+	'Community development': 'Doc/img/CommunityDevelopment.jpg',
+	'Mental health': 'Doc/img/MentalHealth.jpg',
+	'Disability support': 'Doc/img/DisabilitySupport.jpg',
+	'Science & research': 'Doc/img/Science&Research.jpg',
+	'Sports & recreation': 'Doc/img/Sports&Recreation.jpg',
+	'Other': 'Doc/img/placeholder1.jpg'
+  };
+  const fallbackImg = 'Doc/img/placeholder1.jpg'; 
+
+  const $ = s => document.querySelector(s);
+
+  function pickImage(cat){
+    return imgByCategory[cat] || fallbackImg;
+  }
+  function fmtEth(x){ return Number(x||0).toLocaleString(undefined,{minimumFractionDigits:3, maximumFractionDigits:6}); }
+  function pct(goal, raised){
+    goal = Number(goal||0); raised = Number(raised||0);
+    if (goal <= 0) return 0;
+    return Math.max(0, Math.min(100, Math.round(raised/goal*100)));
+  }
+
+  function cardHTML(p){
+    const percent = pct(p.goal_amount, p.amount_raised_eth);
+    const img = pickImage(p.category);
+    const detailUrl = `${API_BASE}/project_detail.php?id=${p.id}`;
+    return `
+    <article class="fp-card">
+      <img src="${img}" alt="${(p.title||'Project')}" loading="lazy">
+      <div class="fp-body">
+        <h3 class="fp-title">${escapeHtml(p.title||'Untitled')}</h3>
+        <div class="fp-desc">${escapeHtml((p.description||'').slice(0,160))}${(p.description||'').length>160?'…':''}</div>
+        <div class="fp-meta">
+          <span><strong>${fmtEth(p.amount_raised_eth)}</strong> ETH</span>
+          <span>${percent}%</span>
+        </div>
+        <div class="fp-progress"><div class="fp-bar" style="width:${percent}%"></div></div>
+        <div class="fp-meta" style="margin-top:6px;">
+          <span>Goal: ${fmtEth(p.goal_amount)} ETH</span>
+          <span class="badge">${escapeHtml(p.category||'Other')}</span>
+        </div>
+      </div>
+      <div class="fp-actions">
+        <a class="button button__accent" href="${detailUrl}">View Project</a>
+      </div>
+    </article>`;
+  }
+
+  function escapeHtml(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+  async function loadFeatured(){
+    try{
+      const res = await fetch(`${API_BASE}/get_projects.php?active=1&_=${Date.now()}`, {cache:'no-store'});
+      const data = await res.json();
+      if(!Array.isArray(data)){ throw new Error('Bad response'); }
+
+      const list = data
+        .filter(p => (p.is_active===1 || p.is_active==='1'))
+        .sort((a,b)=> Number(b.amount_raised_eth||0) - Number(a.amount_raised_eth||0))
+        .slice(0,3);
+
+      const box = $('#featuredList');
+      if (!list.length){ document.getElementById('featuredEmpty').style.display='block'; return; }
+      box.innerHTML = list.map(cardHTML).join('');
+    }catch(e){
+      console.warn('featured error', e);
+      document.getElementById('featuredEmpty').textContent = 'Failed to load projects.';
+      document.getElementById('featuredEmpty').style.display='block';
+    }
+  }
+
+  loadFeatured();
+})();
+
+
+(async function checkAuthAndToggle() {
+  const API_BASE = '/BC_Charity/my-hardhat-project/backend';
+  function roleToDashboard(role){
+    if (role === 'admin')   return '/BC_Charity/my-hardhat-project/backend/admin_dashboard.php';
+    if (role === 'charity') return '/BC_Charity/my-hardhat-project/backend/charity_dashboard.php';
+    return '/BC_Charity/my-hardhat-project/backend/donor_dashboard.php';
+  }
+
+  try {
+    const res = await fetch(`${API_BASE}/get_profile.php`, {
+      cache: 'no-store',
+      credentials: 'include'
+    });
+    if (!res.ok) return;
+
+    const me = await res.json().catch(()=> ({}));
+    const dashUrl = roleToDashboard(me.role || '');
+
+    const btnLogin     = document.getElementById('btnLogin');
+    const btnRegister  = document.getElementById('btnRegister');      
+    const btnDashboard = document.getElementById('btnDashboard');
+
+    
+    const ctaRegister  = document.querySelector('.cta a[href="register.html"]');
+
+    if (btnDashboard) { btnDashboard.href = dashUrl; btnDashboard.style.display = 'inline-block'; }
+    if (btnLogin)     btnLogin.style.display = 'none';
+    if (btnRegister)  btnRegister.style.display = 'none';
+    if (ctaRegister)  ctaRegister.style.display = 'none';              
+
+    const navDash     = document.getElementById('navDash');
+    const navDashLink = document.getElementById('navDashLink');
+    if (navDash && navDashLink){ navDashLink.href = dashUrl; navDash.style.display = ''; }
+  } catch (e) {
+    console.warn('auth check failed', e);
+  }
+})();
+
+</script>
+
+</body>
+</html>

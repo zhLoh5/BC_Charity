@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<link rel="icon" href="Doc/img/logo2.png" type="image/x-icon">
+  <title>Login – Charity System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body{background:linear-gradient(180deg,#f6f8fc 0%,#eef2f7 100%)}
+    .auth-wrapper{min-height:100svh;display:flex;align-items:center;justify-content:center}
+    .brand-badge{font-weight:700;letter-spacing:.3px}
+    .card{border-radius:18px}
+    .mono{font-family:ui-monospace,Menlo,monospace}
+    .caps-indicator{display:none}
+    .caps-on .caps-indicator{display:inline}
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+  <div class="container">
+    <a class="navbar-brand brand-badge" href="#">DonorLink</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="topNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" id="navHome" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" id="navHelp" href="help.html">Help</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="auth-wrapper">
+  <div class="container" style="max-width:520px;">
+    <div class="text-center mb-4">
+      <h2 class="fw-semibold">🔐 Login </h2>
+
+    </div>
+
+    <div id="alertBox" class="alert d-none" role="alert"></div>
+
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <form id="loginForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label">Email address</label>
+            <input type="email" id="email" class="form-control" required autocomplete="username" placeholder="">
+          </div>
+
+          <div class="mb-3" id="pwdGroup">
+            <label class="form-label">Password</label>
+            <div class="input-group">
+              <input type="password" id="password" class="form-control" required autocomplete="current-password" placeholder="">
+              <button class="btn btn-outline-secondary" type="button" id="togglePwd" aria-label="Show/Hide password">Show</button>
+            </div>
+            <small class="text-warning caps-indicator">Caps Lock is ON</small>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="rememberEmail">
+              <label class="form-check-label" for="rememberEmail">Remember email</label>
+            </div>
+            <a href="register.html" class="small text-muted" id="register" title="register an account">don't have an account? Register</a>
+          </div>
+
+          <button type="submit" id="btnLogin" class="btn btn-primary w-100">
+            <span class="spinner-border spinner-border-sm me-2 d-none" id="btnSpinner" role="status" aria-hidden="true"></span>
+            Login
+          </button>
+        </form>
+
+        <div class="text-center mt-3">
+          <a id="browseLink" class="text-decoration-none" href="#">⬅ Continue as guest</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-center text-muted mt-3 mb-0 small">© <span id="year"></span> DonorLink</p>
+  </div>
+</div>
+
+<script>
+  const BASE = "/BC_Charity/my-hardhat-project";
+
+ 
+  document.getElementById('navHome').href   = `${BASE}/frontend/index.html`;
+  document.getElementById('navHelp').href   = `${BASE}/frontend/help.html#help`;
+  document.getElementById('browseLink').href= `${BASE}/frontend/index.html`;
+
+  
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  
+  const remembered = localStorage.getItem("remember_email") || "";
+  if (remembered) {
+    document.getElementById("email").value = remembered;
+    document.getElementById("rememberEmail").checked = true;
+  }
+
+  
+  (function redirectIfAuthed(){
+    const id   = localStorage.getItem("user_id");
+    const role = localStorage.getItem("user_role");
+    if (!id || !role) return;
+    const go = (r)=>{
+      if (r==="donor")   return `${BASE}/backend/donor_dashboard.php`;
+      if (r==="charity") return `${BASE}/backend/charity_dashboard.php`;
+      if (r==="admin")   return `${BASE}/backend/admin_dashboard.php`;
+      return `${BASE}/frontend/index.html`;
+    };
+    
+  })();
+
+  
+  document.getElementById('togglePwd').addEventListener('click', ()=>{
+    const inp = document.getElementById('password');
+    if (inp.type === 'password') {
+      inp.type = 'text';
+      document.getElementById('togglePwd').textContent = 'Hide';
+    } else {
+      inp.type = 'password';
+      document.getElementById('togglePwd').textContent = 'Show';
+    }
+    inp.focus();
+  });
+
+  
+  const pwd = document.getElementById('password');
+  pwd.addEventListener('keyup', (e)=>{
+    const on = e.getModifierState && e.getModifierState('CapsLock');
+    document.getElementById('pwdGroup').classList.toggle('caps-on', !!on);
+  });
+
+  
+  function showAlert(msg, kind='danger'){
+    const box = document.getElementById('alertBox');
+    box.className = `alert alert-${kind}`;
+    box.textContent = msg;
+    box.classList.remove('d-none');
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+    if (!email || !password) {
+      showAlert('Please fill in your email and password.');
+      return;
+    }
+
+    
+    const remember = document.getElementById('rememberEmail').checked;
+    if (remember) localStorage.setItem('remember_email', email);
+    else          localStorage.removeItem('remember_email');
+
+    const payload = { email, password };
+
+    const btn = document.getElementById('btnLogin');
+    const spn = document.getElementById('btnSpinner');
+    btn.disabled = true; spn.classList.remove('d-none');
+
+    try {
+      const res  = await fetch(`${BASE}/backend/login.php`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const text = await res.text();
+      let data = {};
+      try { data = JSON.parse(text); } catch {}
+
+      if (!res.ok) {
+        console.error('login.php response text:', text);
+        showAlert(data.error || `Server error (${res.status})`);
+        return;
+      }
+      if (!data.ok) {
+        showAlert(data.error || 'Login failed');
+        return;
+      }
+
+      
+      localStorage.setItem("user_id",   data.user.id);
+      localStorage.setItem("user_role", data.user.role);
+      localStorage.setItem("user_name", data.user.name || "");
+
+      if (data.user.role === "donor") {
+        location.href = `${BASE}/backend/donor_dashboard.php`;
+      } else if (data.user.role === "charity") {
+        location.href = `${BASE}/backend/charity_dashboard.php`;
+      } else if (data.user.role === "admin") {
+        location.href = `${BASE}/backend/admin_dashboard.php`;
+      } else {
+        location.href = `${BASE}/frontend/index.html`;
+      }
+    } catch (err) {
+      console.error(err);
+      showAlert('Network error, please try again.');
+    } finally {
+      btn.disabled = false; spn.classList.add('d-none');
+    }
+  });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
